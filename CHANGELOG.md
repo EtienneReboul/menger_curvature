@@ -16,6 +16,31 @@ The rules for this file:
     * YYYY-MM-DD date format (following ISO 8601)
   * accompany each entry with github issue/PR number (Issue #xyz)
 -->
+## [1.1.2] - 2026-12-01
+
+### Added in 1.1.2
+
+- Benchmark suite (`benchmarks/`): performance metrics, parallel RMSF
+  comparison, multiprocessing start-method (fork vs spawn) comparison,
+  tubulin protofilament analyses and figure regeneration scripts,
+  SLURM batch scripts for the CAIUS cluster, and the resulting
+  benchmark data used for the paper.
+
+### Fixed in 1.1.2
+
+- Numba kernel warm-up in `MengerCurvature` now runs once per process
+  (class-level flag) so JIT compilation time is no longer attributed
+  to the first analysed frame, nor repeated for each new instance.
+
+### Changed in 1.1.2
+
+- Removed JOSS paper files and the draft-pdf workflow.
+- CI fixes; added `pytest-timeout` to the test environment.
+
+### Notes for 1.1.2
+
+Reference version for the benchmarks reported in the paper.
+
 ## [1.1.1] - 2026-06-01
 
 ### Changed in 1.1.1

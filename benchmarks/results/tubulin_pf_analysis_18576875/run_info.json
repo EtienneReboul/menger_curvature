@@ -23,7 +23,7 @@
     "numba": "0.65.1",
     "distopia": "0.4.1",
     "scipy": "1.18.1",
-    "menger_curvature": "1.1.1+2.g4da20c3.dirty"
+    "menger_curvature": "1.1.2"
   },
   "timings": {
     "C": {

@@ -1,0 +1,53 @@
+\begin{table}[htbp]
+\centering
+\tiny
+\setlength{\tabcolsep}{3pt}
+\caption{\textbf{Performance of Menger curvature, RMSF and $N_\mathrm{eq}$ on a long trajectory.} Chain C of the $\alpha_1/\beta_1$ tubulin protofilament without Tau (10\,000 frames, 99\,393 atoms in the system). Selections: 451 C$_\alpha$ atoms for Menger curvature and RMSF, and 1803 backbone atoms for $N_\mathrm{eq}$ (PBxplore 1.4.0). I/O: frames read from disk or preloaded in memory (\texttt{MemoryReader}, Preload column). One node of the CAIUS cluster (Intel Xeon Gold 6454S, 64 cores, 220 GiB RAM), Python 3.12.16, MDAnalysis 2.11.0, NumPy 2.1.0, Numba 0.65.1, menger-curvature 1.1.2. Trajectory loading took 0.33--0.34\,s in every run. Times in seconds, mean $\pm$ SD over 5 repetitions, each in a fresh process. Total = load + preload + JIT + average structure + alignment + analysis (library imports excluded). Peak RSS is the maximum over repetitions; worker RSS is not measurable with \texttt{forkserver} (--) and, with \texttt{fork}, mostly counts pages touched after the fork.}
+\label{tab:si_pf_chainC}
+\begin{tabular}{lllllrrrrrrrr}
+\toprule
+Method & Backend & Start & I/O & Workers & Preload (s) & JIT (s) & Avg.\ struct.\ (s) & Align.\ (s) & Analysis (s) & Total (s) & RSS main (MiB) & RSS worker (MiB) \\
+\midrule
+\acrshort{mc} & \acrshort{ser} & -- & \acrshort{dsk} & 1 & -- & 2.288 $\pm$ 0.025 & -- & -- & 25.981 $\pm$ 2.185 & 28.606 $\pm$ 2.179 & 295 & -- \\
+\acrshort{mc} & \acrshort{ser} & -- & \acrshort{mem} & 1 & 24.244 $\pm$ 0.154 & 2.279 $\pm$ 0.030 & -- & -- & 2.342 $\pm$ 0.013 & 29.204 $\pm$ 0.147 & 11667 & -- \\
+\addlinespace
+\acrshort{mc} & \acrshort{mp} & \acrshort{fk} & \acrshort{dsk} & 1 & -- & 2.289 $\pm$ 0.021 & -- & -- & 26.212 $\pm$ 0.424 & 28.839 $\pm$ 0.444 & 342 & 265 \\
+\acrshort{mc} & \acrshort{mp} & \acrshort{fk} & \acrshort{dsk} & 2 & -- & 2.283 $\pm$ 0.016 & -- & -- & 13.603 $\pm$ 0.062 & 16.219 $\pm$ 0.061 & 410 & 236 \\
+\acrshort{mc} & \acrshort{mp} & \acrshort{fk} & \acrshort{dsk} & 4 & -- & 2.287 $\pm$ 0.028 & -- & -- & 7.426 $\pm$ 0.034 & 10.048 $\pm$ 0.048 & 413 & 235 \\
+\acrshort{mc} & \acrshort{mp} & \acrshort{fk} & \acrshort{dsk} & 8 & -- & 2.281 $\pm$ 0.022 & -- & -- & 5.147 $\pm$ 0.031 & 7.763 $\pm$ 0.051 & 482 & 232 \\
+\acrshort{mc} & \acrshort{mp} & \acrshort{fk} & \acrshort{dsk} & 16 & -- & 2.280 $\pm$ 0.028 & -- & -- & 4.778 $\pm$ 0.032 & 7.395 $\pm$ 0.031 & 622 & 226 \\
+\acrshort{mc} & \acrshort{mp} & \acrshort{sp} & \acrshort{dsk} & 1 & -- & 2.304 $\pm$ 0.005 & -- & -- & 31.239 $\pm$ 0.421 & 33.880 $\pm$ 0.426 & 283 & 342 \\
+\acrshort{mc} & \acrshort{mp} & \acrshort{sp} & \acrshort{dsk} & 2 & -- & 2.281 $\pm$ 0.020 & -- & -- & 18.824 $\pm$ 0.169 & 21.443 $\pm$ 0.165 & 316 & 310 \\
+\acrshort{mc} & \acrshort{mp} & \acrshort{sp} & \acrshort{dsk} & 4 & -- & 2.297 $\pm$ 0.018 & -- & -- & 13.010 $\pm$ 0.104 & 15.642 $\pm$ 0.105 & 320 & 307 \\
+\acrshort{mc} & \acrshort{mp} & \acrshort{sp} & \acrshort{dsk} & 8 & -- & 2.275 $\pm$ 0.020 & -- & -- & 10.950 $\pm$ 0.086 & 13.563 $\pm$ 0.094 & 389 & 302 \\
+\acrshort{mc} & \acrshort{mp} & \acrshort{sp} & \acrshort{dsk} & 16 & -- & 2.281 $\pm$ 0.007 & -- & -- & 10.877 $\pm$ 0.172 & 13.493 $\pm$ 0.171 & 525 & 300 \\
+\acrshort{mc} & \acrshort{mp} & \acrshort{fs} & \acrshort{dsk} & 1 & -- & 2.273 $\pm$ 0.013 & -- & -- & 31.214 $\pm$ 0.263 & 33.821 $\pm$ 0.258 & 283 & -- \\
+\acrshort{mc} & \acrshort{mp} & \acrshort{fs} & \acrshort{dsk} & 2 & -- & 2.283 $\pm$ 0.022 & -- & -- & 19.054 $\pm$ 0.149 & 21.676 $\pm$ 0.145 & 316 & -- \\
+\acrshort{mc} & \acrshort{mp} & \acrshort{fs} & \acrshort{dsk} & 4 & -- & 2.269 $\pm$ 0.009 & -- & -- & 13.089 $\pm$ 0.067 & 15.692 $\pm$ 0.061 & 318 & -- \\
+\acrshort{mc} & \acrshort{mp} & \acrshort{fs} & \acrshort{dsk} & 8 & -- & 2.282 $\pm$ 0.019 & -- & -- & 11.090 $\pm$ 0.107 & 13.706 $\pm$ 0.118 & 389 & -- \\
+\acrshort{mc} & \acrshort{mp} & \acrshort{fs} & \acrshort{dsk} & 16 & -- & 2.285 $\pm$ 0.042 & -- & -- & 10.860 $\pm$ 0.223 & 13.484 $\pm$ 0.246 & 527 & -- \\
+\addlinespace
+\acrshort{mc} & \acrshort{da} & \acrshort{fk} & \acrshort{dsk} & 1 & -- & 2.300 $\pm$ 0.027 & -- & -- & 26.512 $\pm$ 0.331 & 29.148 $\pm$ 0.316 & 359 & 290 \\
+\acrshort{mc} & \acrshort{da} & \acrshort{fk} & \acrshort{dsk} & 2 & -- & 2.255 $\pm$ 0.028 & -- & -- & 14.103 $\pm$ 0.085 & 16.694 $\pm$ 0.100 & 395 & 300 \\
+\acrshort{mc} & \acrshort{da} & \acrshort{fk} & \acrshort{dsk} & 4 & -- & 2.293 $\pm$ 0.031 & -- & -- & 7.992 $\pm$ 0.032 & 10.622 $\pm$ 0.050 & 438 & 313 \\
+\acrshort{mc} & \acrshort{da} & \acrshort{fk} & \acrshort{dsk} & 8 & -- & 2.287 $\pm$ 0.026 & -- & -- & 5.727 $\pm$ 0.015 & 8.349 $\pm$ 0.024 & 504 & 347 \\
+\acrshort{mc} & \acrshort{da} & \acrshort{fk} & \acrshort{dsk} & 16 & -- & 2.286 $\pm$ 0.016 & -- & -- & 5.495 $\pm$ 0.022 & 8.114 $\pm$ 0.026 & 675 & 454 \\
+\acrshort{mc} & \acrshort{da} & \acrshort{sp} & \acrshort{dsk} & 1 & -- & 2.304 $\pm$ 0.012 & -- & -- & 32.333 $\pm$ 0.247 & 34.974 $\pm$ 0.254 & 296 & 362 \\
+\acrshort{mc} & \acrshort{da} & \acrshort{sp} & \acrshort{dsk} & 2 & -- & 2.286 $\pm$ 0.019 & -- & -- & 19.996 $\pm$ 0.219 & 22.618 $\pm$ 0.223 & 326 & 335 \\
+\acrshort{mc} & \acrshort{da} & \acrshort{sp} & \acrshort{dsk} & 4 & -- & 2.299 $\pm$ 0.016 & -- & -- & 14.249 $\pm$ 0.052 & 16.891 $\pm$ 0.057 & 335 & 332 \\
+\acrshort{mc} & \acrshort{da} & \acrshort{sp} & \acrshort{dsk} & 8 & -- & 2.295 $\pm$ 0.031 & -- & -- & 12.098 $\pm$ 0.133 & 14.730 $\pm$ 0.148 & 410 & 383 \\
+\acrshort{mc} & \acrshort{da} & \acrshort{sp} & \acrshort{dsk} & 16 & -- & 2.324 $\pm$ 0.032 & -- & -- & 12.159 $\pm$ 0.171 & 14.820 $\pm$ 0.169 & 580 & 483 \\
+\acrshort{mc} & \acrshort{da} & \acrshort{fs} & \acrshort{dsk} & 1 & -- & 2.284 $\pm$ 0.021 & -- & -- & 32.210 $\pm$ 0.181 & 34.829 $\pm$ 0.200 & 294 & -- \\
+\acrshort{mc} & \acrshort{da} & \acrshort{fs} & \acrshort{dsk} & 2 & -- & 2.293 $\pm$ 0.012 & -- & -- & 20.150 $\pm$ 0.125 & 22.780 $\pm$ 0.125 & 327 & -- \\
+\acrshort{mc} & \acrshort{da} & \acrshort{fs} & \acrshort{dsk} & 4 & -- & 2.308 $\pm$ 0.019 & -- & -- & 14.099 $\pm$ 0.089 & 16.749 $\pm$ 0.093 & 339 & -- \\
+\acrshort{mc} & \acrshort{da} & \acrshort{fs} & \acrshort{dsk} & 8 & -- & 2.289 $\pm$ 0.015 & -- & -- & 11.972 $\pm$ 0.562 & 14.598 $\pm$ 0.566 & 411 & -- \\
+\acrshort{mc} & \acrshort{da} & \acrshort{fs} & \acrshort{dsk} & 16 & -- & 2.304 $\pm$ 0.012 & -- & -- & 13.795 $\pm$ 2.824 & 16.438 $\pm$ 2.830 & 565 & -- \\
+\addlinespace
+RMSF & \acrshort{ser} & -- & \acrshort{dsk} & 1 & -- & -- & 104.586 $\pm$ 0.968 & 106.754 $\pm$ 1.759 & 0.300 $\pm$ 0.003 & 211.975 $\pm$ 2.607 & 11548 & -- \\
+RMSF & \acrshort{ser} & -- & \acrshort{mem} & 1 & 24.556 $\pm$ 0.388 & -- & 83.254 $\pm$ 1.048 & 82.465 $\pm$ 1.344 & 0.303 $\pm$ 0.002 & 190.913 $\pm$ 1.988 & 11541 & -- \\
+\addlinespace
+$N_\mathrm{eq}$ & \acrshort{ser} & -- & \acrshort{dsk} & 1 & -- & -- & -- & -- & 142.011 $\pm$ 0.594 & 142.396 $\pm$ 0.598 & 199 & -- \\
+$N_\mathrm{eq}$ & \acrshort{ser} & -- & \acrshort{mem} & 1 & 24.817 $\pm$ 0.111 & -- & -- & -- & 120.344 $\pm$ 0.698 & 145.536 $\pm$ 0.774 & 11556 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,40 @@
+\begin{table}[htbp]
+\centering
+\tiny
+\setlength{\tabcolsep}{3pt}
+\caption{\textbf{Agreement between the \acrshort{lf}, \acrshort{rmsf} and \acrshort{neq} profiles across replicas and time blocks.} The five $\alpha$I-tubulin chains (C, E, G, I, K) of the $\alpha_1/\beta_1$ tubulin protofilament without Tau are used as replicas (10\,000 frames, 1000\,ns, 100\,ps per frame). Profiles are compared on the residues that have a PMC (residues 3--449, spacing $s = 2$). $\rho$: Spearman correlation between two profiles of the same chain. Chains: whole-trajectory profile of each chain, mean over the five chains with its 95\,\% $t$ confidence interval, and the value for each chain (in the order C, E, G, I, K). Blocks: the 4 $\times$ 250\,ns block profiles of the five chains (20 profiles), mean [min, max]. $r$: Pearson correlation, mean over chains, for reference. Regions: M-loop, residues 274--287; \acrshort{ctt}, residues 436--451 (436--449 compared); Rest, all compared residues outside the M-loop, the \acrshort{ctt} and Gly144. Helix, Strand and Coil are each chain's DSSP consensus class over the whole trajectory, so $n$ (number of residues) is given as the range over chains. Computed with menger-curvature 1.1.2, MDAnalysis 2.11.0 and PBxplore 1.4.0.}
+\label{tab:si_profile_agreement_replicas}
+\begin{tabular}{lrlcccc}
+\toprule
+Residues & $n$ & Pair & $\rho$ chains, mean [95\,\% CI] & $\rho$ per chain & $\rho$ blocks, mean [min, max] & $r$ chains \\
+\midrule
+All & 447 & \acrshort{lf} vs \acrshort{neq} & 0.64 [0.60, 0.68] & 0.66 0.69 0.61 0.62 0.62 & 0.57 [0.52, 0.63] & 0.74 \\
+ &  & \acrshort{lf} vs \acrshort{rmsf} & 0.44 [0.41, 0.48] & 0.49 0.44 0.44 0.43 0.41 & 0.44 [0.36, 0.50] & 0.59 \\
+ &  & \acrshort{neq} vs \acrshort{rmsf} & 0.43 [0.40, 0.46] & 0.47 0.44 0.42 0.42 0.40 & 0.42 [0.33, 0.50] & 0.61 \\
+\addlinespace
+M-loop & 14 & \acrshort{lf} vs \acrshort{neq} & 0.47 [0.25, 0.68] & 0.38 0.34 0.78 0.42 0.42 & 0.47 [0.19, 0.88] & 0.38 \\
+ &  & \acrshort{lf} vs \acrshort{rmsf} & 0.40 [$-$0.20, 1.00] & 0.61 $-$0.02 0.83 0.78 $-$0.22 & 0.28 [$-$0.18, 0.91] & 0.35 \\
+ &  & \acrshort{neq} vs \acrshort{rmsf} & 0.34 [$-$0.12, 0.80] & 0.53 0.14 0.80 0.41 $-$0.17 & 0.33 [$-$0.23, 0.83] & 0.39 \\
+\addlinespace
+\acrshort{ctt} & 14 & \acrshort{lf} vs \acrshort{neq} & 0.39 [$-$0.01, 0.78] & $-$0.04 0.15 0.49 0.71 0.62 & 0.43 [$-$0.22, 0.90] & 0.42 \\
+ &  & \acrshort{lf} vs \acrshort{rmsf} & $-$0.03 [$-$0.31, 0.24] & $-$0.33 $-$0.18 0.10 0.00 0.24 & 0.27 [$-$0.14, 0.82] & 0.03 \\
+ &  & \acrshort{neq} vs \acrshort{rmsf} & 0.23 [$-$0.08, 0.54] & 0.38 0.31 0.35 $-$0.21 0.33 & 0.38 [$-$0.25, 0.89] & 0.21 \\
+\addlinespace
+Rest & 418 & \acrshort{lf} vs \acrshort{neq} & 0.59 [0.53, 0.64] & 0.61 0.66 0.54 0.56 0.56 & 0.51 [0.46, 0.59] & 0.64 \\
+ &  & \acrshort{lf} vs \acrshort{rmsf} & 0.36 [0.32, 0.39] & 0.39 0.37 0.34 0.34 0.33 & 0.35 [0.25, 0.43] & 0.63 \\
+ &  & \acrshort{neq} vs \acrshort{rmsf} & 0.35 [0.31, 0.39] & 0.38 0.38 0.33 0.33 0.32 & 0.35 [0.21, 0.44] & 0.65 \\
+\addlinespace
+Helix & 186--197 & \acrshort{lf} vs \acrshort{neq} & 0.38 [0.30, 0.47] & 0.47 0.44 0.33 0.39 0.30 & 0.30 [0.19, 0.38] & 0.39 \\
+ &  & \acrshort{lf} vs \acrshort{rmsf} & 0.40 [0.34, 0.46] & 0.42 0.33 0.38 0.43 0.44 & 0.41 [0.25, 0.52] & 0.40 \\
+ &  & \acrshort{neq} vs \acrshort{rmsf} & 0.23 [0.17, 0.29] & 0.27 0.28 0.16 0.24 0.22 & 0.18 [0.02, 0.30] & 0.20 \\
+\addlinespace
+Strand & 68--72 & \acrshort{lf} vs \acrshort{neq} & 0.40 [0.35, 0.45] & 0.39 0.44 0.39 0.35 0.44 & 0.32 [0.18, 0.41] & 0.27 \\
+ &  & \acrshort{lf} vs \acrshort{rmsf} & 0.27 [0.16, 0.38] & 0.28 0.37 0.25 0.31 0.14 & 0.37 [0.08, 0.59] & 0.35 \\
+ &  & \acrshort{neq} vs \acrshort{rmsf} & 0.15 [0.08, 0.22] & 0.16 0.20 0.06 0.15 0.19 & 0.20 [0.03, 0.38] & 0.18 \\
+\addlinespace
+Coil & 181--189 & \acrshort{lf} vs \acrshort{neq} & 0.51 [0.44, 0.58] & 0.55 0.56 0.42 0.51 0.51 & 0.43 [0.35, 0.49] & 0.71 \\
+ &  & \acrshort{lf} vs \acrshort{rmsf} & 0.57 [0.51, 0.64] & 0.64 0.59 0.51 0.55 0.58 & 0.55 [0.44, 0.66] & 0.58 \\
+ &  & \acrshort{neq} vs \acrshort{rmsf} & 0.56 [0.51, 0.61] & 0.59 0.60 0.50 0.56 0.56 & 0.51 [0.42, 0.58] & 0.59 \\
+\bottomrule
+\end{tabular}
+\end{table}

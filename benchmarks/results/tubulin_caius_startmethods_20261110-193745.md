@@ -17,7 +17,7 @@
 | numba | 0.65.1 |
 | numba_threading_layer_env | default |
 | OMP_NUM_THREADS | unset |
-| menger_curvature | 0.0.0 |
+| menger_curvature | 1.1.2 |
 | pbxplore | 1.4.0 |
 | cpu | Intel(R) Xeon(R) Gold 6326 CPU @ 2.90GHz |
 | physical_cpus | 32 |

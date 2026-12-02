@@ -59,7 +59,7 @@
     "MDAnalysis": "2.11.0",
     "numpy": "2.1.0",
     "pbxplore": "1.4.0",
-    "menger_curvature": "1.1.1+2.g4da20c3.dirty"
+    "menger_curvature": "1.1.2"
   },
   "block_agreement": [
     {

@@ -13,7 +13,7 @@
     "numba": "0.65.1",
     "numba_threading_layer_env": "default",
     "OMP_NUM_THREADS": "unset",
-    "menger_curvature": "1.1.1+2.g4da20c3.dirty",
+    "menger_curvature": "1.1.2",
     "pbxplore": "1.4.0",
     "cpu": "Intel(R) Xeon(R) Gold 6454S",
     "physical_cpus": "64",

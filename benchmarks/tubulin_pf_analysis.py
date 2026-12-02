@@ -94,6 +94,33 @@ def convergence_row(chain: str, curvature: np.ndarray) -> dict:
     }
 
 
+def plot_convergence(conv_rows: list[dict], out_png: Path) -> None:
+    """Scatter of LCs (top row) and LFs (bottom row), first vs second half, one column per chain."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, axes = plt.subplots(2, len(conv_rows), figsize=(3 * len(conv_rows), 6.4), squeeze=False)
+    for j, r in enumerate(conv_rows):
+        for i, (key, label) in enumerate((("_lc", "LCs"), ("_lf", "LFs"))):
+            a, b = r[key]
+            ax = axes[i, j]
+            ax.scatter(a, b, s=4, alpha=0.6, color="#1f77b4" if key == "_lc" else "#ff7f0e")
+            lim = [0, max(a.max(), b.max()) * 1.05]
+            ax.plot(lim, lim, color="grey", lw=0.8)
+            ax.set_xlim(lim)
+            ax.set_ylim(lim)
+            ax.set_title(f"chain {r['chain']}, {label}: R² = {r['r2' + key]:.3f}", fontsize=9)
+            ax.set_xlabel(f"{label}, first half (Å$^{{-1}}$)", fontsize=8)
+            ax.set_ylabel(f"{label}, second half (Å$^{{-1}}$)", fontsize=8)
+    fig.text(0.005, 0.75, "Local curvatures (LCs)", rotation=90, va="center", ha="left", fontsize=11, weight="bold")
+    fig.text(0.005, 0.27, "Local flexibilities (LFs)", rotation=90, va="center", ha="left", fontsize=11, weight="bold")
+    fig.tight_layout(rect=(0.02, 0, 1, 1))
+    fig.savefig(out_png, dpi=200)
+    plt.close(fig)
+
+
 def ss_stats(values: np.ndarray) -> dict:
     if values.size == 0:
         return {"n": 0}
@@ -239,22 +266,7 @@ def main() -> None:
     fig.savefig(outdir / "pmc_by_ss.png", dpi=200)
     plt.close(fig)
 
-    fig, axes = plt.subplots(2, len(conv_rows), figsize=(3 * len(conv_rows), 6), squeeze=False)
-    for j, r in enumerate(conv_rows):
-        for i, (key, label) in enumerate((("_lc", "LC"), ("_lf", "LF"))):
-            a, b = r[key]
-            ax = axes[i, j]
-            ax.scatter(a, b, s=4, alpha=0.6)
-            lim = [0, max(a.max(), b.max()) * 1.05]
-            ax.plot(lim, lim, color="grey", lw=0.8)
-            ax.set_xlim(lim)
-            ax.set_ylim(lim)
-            ax.set_title(f"chain {r['chain']} {label}: R² = {r['r2' + key]:.3f}", fontsize=9)
-            ax.set_xlabel("first half (Å$^{-1}$)", fontsize=8)
-            ax.set_ylabel("second half (Å$^{-1}$)", fontsize=8)
-    fig.tight_layout()
-    fig.savefig(outdir / "convergence.png", dpi=200)
-    plt.close(fig)
+    plot_convergence(conv_rows, outdir / "convergence.png")
 
     info["timings"]["total_s"] = time.perf_counter() - t_start
     for r in conv_rows:

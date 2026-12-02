@@ -1,0 +1,42 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Serial and parallel RMSF computation.} RMSF: standard serial MDAnalysis pipeline (\texttt{AverageStructure}, \texttt{AlignTraj} with \texttt{in\_memory=True}, then \texttt{RMSF}). RMSF (split): the same computation as two parallelisable \texttt{AnalysisBase} passes (average structure, then alignment and RMSF fused in one pass, timed in the Analysis column), with per-block Welford accumulators merged with Chan et al.'s formula; results agree with MDAnalysis to float32 precision. Tubulin chain A test trajectory (1000 frames, 450 C$_\alpha$ atoms) read from disk, on one node of the CAIUS cluster (Intel Xeon Gold 6126, 24 cores, 93 GiB RAM), Python 3.12.16, MDAnalysis 2.10.0, NumPy 2.1.0, menger-curvature 1.1.2. Loading took about 0.05\,s and the peak RSS of the main process was 182--183\,MiB in every run. Times in seconds, mean $\pm$ SD over 5 repetitions, each in a fresh process. Total = load + preload + JIT + average structure + alignment + analysis (library imports excluded). Peak RSS is the maximum over repetitions; worker RSS is not measurable with \texttt{forkserver} (--) and, with \texttt{fork}, mostly counts pages touched after the fork.}
+\label{tab:si_rmsf}
+\begin{tabular}{llllrrrrr}
+\toprule
+Method & Backend & Start & Workers & Avg.\ struct.\ (s) & Alignment (s) & Analysis (s) & Total (s) & RSS worker (MiB) \\
+\midrule
+RMSF & serial & -- & 1 & 1.290 $\pm$ 0.007 & 1.212 $\pm$ 0.008 & 0.043 $\pm$ 0.001 & 2.597 $\pm$ 0.015 & -- \\
+\addlinespace
+RMSF (split) & serial & -- & 1 & 0.424 $\pm$ 0.007 & -- & 0.373 $\pm$ 0.009 & 0.848 $\pm$ 0.015 & -- \\
+\addlinespace
+RMSF (split) & multiprocessing & fork & 1 & 1.046 $\pm$ 0.040 & -- & 0.946 $\pm$ 0.060 & 2.042 $\pm$ 0.076 & 88 \\
+RMSF (split) & multiprocessing & fork & 2 & 0.476 $\pm$ 0.023 & -- & 0.424 $\pm$ 0.006 & 0.951 $\pm$ 0.026 & 88 \\
+RMSF (split) & multiprocessing & fork & 4 & 0.294 $\pm$ 0.004 & -- & 0.263 $\pm$ 0.005 & 0.607 $\pm$ 0.007 & 88 \\
+RMSF (split) & multiprocessing & fork & 8 & 0.225 $\pm$ 0.003 & -- & 0.208 $\pm$ 0.001 & 0.484 $\pm$ 0.002 & 88 \\
+RMSF (split) & multiprocessing & spawn & 1 & 3.076 $\pm$ 0.073 & -- & 3.002 $\pm$ 0.085 & 6.129 $\pm$ 0.111 & 103 \\
+RMSF (split) & multiprocessing & spawn & 2 & 2.421 $\pm$ 0.047 & -- & 2.370 $\pm$ 0.035 & 4.841 $\pm$ 0.078 & 100 \\
+RMSF (split) & multiprocessing & spawn & 4 & 2.198 $\pm$ 0.045 & -- & 2.172 $\pm$ 0.045 & 4.422 $\pm$ 0.076 & 102 \\
+RMSF (split) & multiprocessing & spawn & 8 & 2.496 $\pm$ 0.059 & -- & 3.422 $\pm$ 2.245 & 5.968 $\pm$ 2.251 & 102 \\
+RMSF (split) & multiprocessing & forkserver & 1 & 3.119 $\pm$ 0.061 & -- & 2.863 $\pm$ 0.024 & 6.032 $\pm$ 0.079 & -- \\
+RMSF (split) & multiprocessing & forkserver & 2 & 2.490 $\pm$ 0.030 & -- & 2.268 $\pm$ 0.023 & 4.810 $\pm$ 0.046 & -- \\
+RMSF (split) & multiprocessing & forkserver & 4 & 2.188 $\pm$ 0.040 & -- & 2.007 $\pm$ 0.045 & 4.246 $\pm$ 0.025 & -- \\
+RMSF (split) & multiprocessing & forkserver & 8 & 2.452 $\pm$ 0.066 & -- & 2.204 $\pm$ 0.023 & 4.706 $\pm$ 0.058 & -- \\
+\addlinespace
+RMSF (split) & dask & fork & 1 & 1.469 $\pm$ 0.019 & -- & 0.951 $\pm$ 0.018 & 2.473 $\pm$ 0.027 & 95 \\
+RMSF (split) & dask & fork & 2 & 0.922 $\pm$ 0.006 & -- & 0.435 $\pm$ 0.004 & 1.410 $\pm$ 0.009 & 97 \\
+RMSF (split) & dask & fork & 4 & 0.755 $\pm$ 0.008 & -- & 0.278 $\pm$ 0.005 & 1.086 $\pm$ 0.008 & 101 \\
+RMSF (split) & dask & fork & 8 & 0.711 $\pm$ 0.003 & -- & 0.233 $\pm$ 0.003 & 0.996 $\pm$ 0.006 & 107 \\
+RMSF (split) & dask & spawn & 1 & 3.913 $\pm$ 0.042 & -- & 3.378 $\pm$ 0.034 & 7.345 $\pm$ 0.044 & 117 \\
+RMSF (split) & dask & spawn & 2 & 3.190 $\pm$ 0.040 & -- & 2.719 $\pm$ 0.041 & 5.962 $\pm$ 0.053 & 120 \\
+RMSF (split) & dask & spawn & 4 & 3.040 $\pm$ 0.052 & -- & 2.531 $\pm$ 0.045 & 5.626 $\pm$ 0.043 & 120 \\
+RMSF (split) & dask & spawn & 8 & 3.260 $\pm$ 0.051 & -- & 2.759 $\pm$ 0.069 & 6.072 $\pm$ 0.056 & 125 \\
+RMSF (split) & dask & forkserver & 1 & 3.842 $\pm$ 0.077 & -- & 3.159 $\pm$ 0.068 & 7.054 $\pm$ 0.108 & -- \\
+RMSF (split) & dask & forkserver & 2 & 3.164 $\pm$ 0.024 & -- & 2.510 $\pm$ 0.023 & 5.727 $\pm$ 0.035 & -- \\
+RMSF (split) & dask & forkserver & 4 & 2.894 $\pm$ 0.023 & -- & 2.230 $\pm$ 0.042 & 5.177 $\pm$ 0.053 & -- \\
+RMSF (split) & dask & forkserver & 8 & 3.120 $\pm$ 0.039 & -- & 2.437 $\pm$ 0.039 & 5.608 $\pm$ 0.077 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

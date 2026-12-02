@@ -1,0 +1,40 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Effect of the multiprocessing start method on Menger curvature computation.} Tubulin chain A test trajectory (1000 frames, 450 C$_\alpha$ atoms) read from disk, on one node of the CAIUS cluster (Intel Xeon Gold 6326, 32 cores, 125 GiB RAM), Python 3.12.16, MDAnalysis 2.10.0, NumPy 2.1.0, Numba 0.65.1, menger-curvature 1.1.2. Trajectory loading took 0.04--0.05\,s in every run. Times in seconds, mean $\pm$ SD over 5 repetitions, each in a fresh process. Total = load + preload + JIT + average structure + alignment + analysis (library imports excluded). Peak RSS is the maximum over repetitions; worker RSS is not measurable with \texttt{forkserver} (--) and, with \texttt{fork}, mostly counts pages touched after the fork.}
+\label{tab:si_startmethods}
+\begin{tabular}{llllrrrrr}
+\toprule
+Method & Backend & Start & Workers & JIT (s) & Analysis (s) & Total (s) & RSS main (MiB) & RSS worker (MiB) \\
+\midrule
+Menger & serial & -- & 1 & 2.375 $\pm$ 0.042 & 0.497 $\pm$ 0.006 & 2.920 $\pm$ 0.047 & 232 & -- \\
+\addlinespace
+Menger & multiprocessing & fork & 1 & 2.392 $\pm$ 0.022 & 1.278 $\pm$ 0.017 & 3.718 $\pm$ 0.022 & 234 & 148 \\
+Menger & multiprocessing & fork & 2 & 2.372 $\pm$ 0.031 & 0.671 $\pm$ 0.031 & 3.088 $\pm$ 0.044 & 239 & 146 \\
+Menger & multiprocessing & fork & 4 & 2.360 $\pm$ 0.031 & 0.428 $\pm$ 0.012 & 2.836 $\pm$ 0.037 & 241 & 145 \\
+Menger & multiprocessing & fork & 8 & 2.370 $\pm$ 0.029 & 0.336 $\pm$ 0.030 & 2.753 $\pm$ 0.013 & 246 & 145 \\
+Menger & multiprocessing & spawn & 1 & 2.381 $\pm$ 0.041 & 6.171 $\pm$ 0.045 & 8.599 $\pm$ 0.049 & 230 & 236 \\
+Menger & multiprocessing & spawn & 2 & 2.375 $\pm$ 0.022 & 5.590 $\pm$ 0.082 & 8.010 $\pm$ 0.088 & 229 & 231 \\
+Menger & multiprocessing & spawn & 4 & 2.407 $\pm$ 0.009 & 5.627 $\pm$ 0.109 & 8.081 $\pm$ 0.107 & 230 & 228 \\
+Menger & multiprocessing & spawn & 8 & 2.403 $\pm$ 0.011 & 5.672 $\pm$ 0.046 & 8.122 $\pm$ 0.047 & 230 & 228 \\
+Menger & multiprocessing & forkserver & 1 & 2.389 $\pm$ 0.016 & 6.288 $\pm$ 0.106 & 8.723 $\pm$ 0.107 & 229 & -- \\
+Menger & multiprocessing & forkserver & 2 & 2.391 $\pm$ 0.040 & 5.711 $\pm$ 0.062 & 8.150 $\pm$ 0.046 & 229 & -- \\
+Menger & multiprocessing & forkserver & 4 & 2.400 $\pm$ 0.027 & 5.589 $\pm$ 0.079 & 8.036 $\pm$ 0.090 & 230 & -- \\
+Menger & multiprocessing & forkserver & 8 & 2.379 $\pm$ 0.026 & 5.740 $\pm$ 0.048 & 8.165 $\pm$ 0.046 & 230 & -- \\
+\addlinespace
+Menger & dask & fork & 1 & 2.416 $\pm$ 0.015 & 1.772 $\pm$ 0.034 & 4.235 $\pm$ 0.040 & 252 & 163 \\
+Menger & dask & fork & 2 & 2.409 $\pm$ 0.013 & 1.159 $\pm$ 0.020 & 3.615 $\pm$ 0.028 & 253 & 162 \\
+Menger & dask & fork & 4 & 2.393 $\pm$ 0.018 & 0.887 $\pm$ 0.024 & 3.327 $\pm$ 0.036 & 255 & 163 \\
+Menger & dask & fork & 8 & 2.413 $\pm$ 0.008 & 0.801 $\pm$ 0.018 & 3.262 $\pm$ 0.018 & 262 & 166 \\
+Menger & dask & spawn & 1 & 2.413 $\pm$ 0.009 & 7.209 $\pm$ 0.107 & 9.670 $\pm$ 0.113 & 242 & 242 \\
+Menger & dask & spawn & 2 & 2.399 $\pm$ 0.008 & 6.730 $\pm$ 0.069 & 9.174 $\pm$ 0.071 & 244 & 244 \\
+Menger & dask & spawn & 4 & 2.408 $\pm$ 0.011 & 6.654 $\pm$ 0.080 & 9.110 $\pm$ 0.083 & 246 & 246 \\
+Menger & dask & spawn & 8 & 2.397 $\pm$ 0.025 & 6.916 $\pm$ 0.090 & 9.359 $\pm$ 0.097 & 249 & 249 \\
+Menger & dask & forkserver & 1 & 2.393 $\pm$ 0.012 & 6.871 $\pm$ 0.113 & 9.311 $\pm$ 0.116 & 243 & -- \\
+Menger & dask & forkserver & 2 & 2.404 $\pm$ 0.018 & 6.334 $\pm$ 0.073 & 8.784 $\pm$ 0.083 & 246 & -- \\
+Menger & dask & forkserver & 4 & 2.406 $\pm$ 0.009 & 6.316 $\pm$ 0.078 & 8.769 $\pm$ 0.085 & 246 & -- \\
+Menger & dask & forkserver & 8 & 2.409 $\pm$ 0.018 & 6.388 $\pm$ 0.122 & 8.845 $\pm$ 0.128 & 249 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -42,6 +42,7 @@ def main() -> None:
 
     n_frames = int(np.load(outdir / "per_chain" / f"{chains[0]}.npz")["curvature"].shape[0])
     mats = {"LC": np.corrcoef(np.array(lc)) ** 2, "LF": np.corrcoef(np.array(lf)) ** 2}
+    long_names = {"LC": "local curvatures (LCs)", "LF": "local flexibilities (LFs)"}
 
     plt.rcParams.update({"font.size": 13})
     fig, axes = plt.subplots(1, 2, figsize=(12, 5.2))
@@ -51,7 +52,7 @@ def main() -> None:
         ax.set_yticks(range(len(chains)), chains)
         ax.set_xlabel("chain")
         ax.set_ylabel("chain")
-        ax.set_title(f"R² of {name} between chains")
+        ax.set_title(f"R² of {long_names[name]}\nbetween chains")
         for i in range(len(chains)):
             for j in range(len(chains)):
                 ax.text(j, i, f"{m[i, j]:.2f}", ha="center", va="center",

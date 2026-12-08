@@ -1,0 +1,55 @@
+# ChimeraX script rendering panel (a) of the MRC1 figure (paper section 3.2).
+# Run from the notebooks/ directory (the sg01 notebook does it for you):
+#   ChimeraX --nogui --offscreen --script sg01-render_MRC1_panel_a.cxc --exit   (Linux)
+#   ChimeraX --script sg01-render_MRC1_panel_a.cxc --exit                       (macOS)
+#
+# Structure: first frame of the 1man-MRC1 CRD345 trajectory (mannose bound in CRD4).
+# Domain boundaries are those used for the RMSF/LF panels (PDB numbering 1-413,
+# i.e. MRC1 residues 511-923, offset +510):
+#   CRD3   1-116  (511-626)    linker1 117-149 (627-659)
+#   CRD4 150-268  (660-778)    linker2 269-296 (779-806)
+#   CRD5 297-413  (807-923)    mannose = residue 414 (AMAN)
+# Colors must match DOMAIN_COLORS in sg01-generate_CRD_mannose_figure.ipynb.
+
+close session
+open ../CRD_manose_data/1man-mrc345_nowater.pdb
+windowsize 1200 900
+
+# ---------- global look ----------
+set bgColor white
+graphics silhouettes true
+lighting soft
+lighting depthCue false
+
+# ---------- atoms: hide everything, keep the mannose ----------
+hide #1 target a
+show :AMAN target a
+style :AMAN stick
+
+# ---------- cartoon ----------
+cartoon #1
+color #1:1-116   #a6a6a6 target c
+color #1:117-149 #4d4d4d target c
+color #1:150-268 #3b6fd6 target c
+color #1:269-296 #4d4d4d target c
+color #1:297-413 #d62728 target c
+
+# ---------- molecular surface of the folded CRDs only ----------
+surface #1:1-116,150-268,297-413 enclose #1:1-116,150-268,297-413
+color #1:1-116   #cfcfcf target s
+color #1:150-268 #8fb0ee target s
+color #1:297-413 #f08a8a target s
+transparency #1:1-116,150-268,297-413 60 target s
+
+# ---------- mannose surface ----------
+surface :AMAN enclose :AMAN
+color :AMAN lime target as
+
+# ---------- empty CRD5 mannose pocket (E889 N891 E897 N910 D911) ----------
+marker #2 position #1:379,381,387,400,401@CA color black radius 2.0
+
+# ---------- view ----------
+view matrix camera 0.95798,-0.28582,0.024207,77.223,0.28522,0.94022,-0.18608,12.388,0.030426,0.18517,0.98224,344.61
+
+# ---------- export ----------
+save ../figures/MRC1_panel_a.png width 2400 height 1800 supersample 3
